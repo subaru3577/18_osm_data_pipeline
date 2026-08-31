@@ -1,0 +1,1 @@
+"""Load (GeoParquet -> DuckDB)."""

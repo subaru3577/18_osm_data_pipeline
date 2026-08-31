@@ -1,0 +1,10 @@
+# Layer definitions: which OSM features go into which table.
+layers:
+  buildings:
+    geometry_types: [polygon]
+    tags:
+      building: true
+  highways:
+    geometry_types: [line]
+    tags:
+      highway: true

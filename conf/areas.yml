@@ -1,0 +1,6 @@
+# Target areas for extraction.
+# Each entry has a name and either a .osm.pbf download URL or a bounding box.
+areas:
+  monaco:
+    pbf_url: https://download.geofabrik.de/europe/monaco-latest.osm.pbf
+    # bbox: [min_lon, min_lat, max_lon, max_lat]
