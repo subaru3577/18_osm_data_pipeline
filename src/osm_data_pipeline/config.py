@@ -19,7 +19,7 @@ class Layer(BaseModel):
 
     model_config = ConfigDict(
         extra="forbid",
-        title="Layer Class",
+        title="Layer Class to store OSM layers",
     )
     name: str
     geometry_types: Annotated[list[Literal["point", "line", "polygon"]], Field(min_length=1)]

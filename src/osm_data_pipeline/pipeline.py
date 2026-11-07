@@ -21,7 +21,9 @@ def run(
     out_dir: Path,
     db_path: Path,
 ) -> list[str]:
-    """Pipeline to extrace, transform and load OSM data.
+    """End-to-end pipeline and return list of processed table names.
+
+    End-to-end: OSM -> GeoParquet -> DuckDB
 
     Arguments:
     ------
@@ -32,13 +34,13 @@ def run(
     db_path: DuckDB directory.
 
     """
-    processed = []
+    processed_tables = []
     df = extractor.extract(area).pipe(clean).pipe(classify)
     for layer in layers.values():
         logger.info("Processing %s in %s...", layer.name, area.name)
         parquet_path = df.pipe(select_layer, layer).pipe(
             write_geoparquet, out_dir, area.name, layer.name
         )
-        processed.append(load_geoparquet(parquet_path, db_path, area.name, layer.name))
+        processed_tables.append(load_geoparquet(parquet_path, db_path, area.name, layer.name))
         logger.info("Completed processing for %s in %s...", layer.name, area.name)
-    return processed
+    return processed_tables
