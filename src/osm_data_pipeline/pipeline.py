@@ -1,6 +1,44 @@
-"""Orchestration: wire extract -> transform -> load together.
+"""Orchestration: wire extract -> transform -> load together."""
 
-TODO: implement run(area, layers, out_dir, db_path).
-"""
+import logging
+from pathlib import Path
 
-from __future__ import annotations
+from osm_data_pipeline.config import Area, Layer
+from osm_data_pipeline.extract.base import Extractor
+from osm_data_pipeline.load.duckdb_loader import load_geoparquet
+from osm_data_pipeline.transform.clean import clean
+from osm_data_pipeline.transform.features import classify
+from osm_data_pipeline.transform.geoparquet import write_geoparquet
+from osm_data_pipeline.transform.tags import select_layer
+
+logger = logging.getLogger(__name__)
+
+
+def run(
+    area: Area,
+    layers: dict[str, Layer],
+    extractor: Extractor,
+    out_dir: Path,
+    db_path: Path,
+) -> list[str]:
+    """Pipeline to extrace, transform and load OSM data.
+
+    Arguments:
+    ------
+    area: Area object. Which area to obtain data (e.g. Monaco).
+    layers: Dictionary of Layer object. Which layer to extract (e.g. buildings, highways)
+    extractor: OverpassExtractor or PBFExtractor object to extract OSM data.
+    out_dir: Geoparquest file export directory.
+    db_path: DuckDB directory.
+
+    """
+    processed = []
+    df = extractor.extract(area).pipe(clean).pipe(classify)
+    for layer in layers.values():
+        logger.info("Processing %s in %s...", layer.name, area.name)
+        parquet_path = df.pipe(select_layer, layer).pipe(
+            write_geoparquet, out_dir, area.name, layer.name
+        )
+        processed.append(load_geoparquet(parquet_path, db_path, area.name, layer.name))
+        logger.info("Completed processing for %s in %s...", layer.name, area.name)
+    return processed

@@ -15,7 +15,7 @@ ModelT = TypeVar("ModelT", bound=BaseModel)
 
 
 class Layer(BaseModel):
-    """Layer Class to store OSM layers."""
+    """Layer Class to store OSM layers (e.g. buildings layer)."""
 
     model_config = ConfigDict(
         extra="forbid",

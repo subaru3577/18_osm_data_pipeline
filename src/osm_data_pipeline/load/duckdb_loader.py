@@ -11,7 +11,15 @@ def load_geoparquet(
     area_name: str,
     layer_name: str,
 ) -> str:
-    """Load geoparquer files and store in DuckDb as a new table."""
+    """Load geoparquer files and store in DuckDB as a new table.
+
+    Arguments:
+    -------
+    parquet_path: Parquet file directory to load data.
+    db_path: DuckDB path to store.
+    area_name: Area name to load (e.g. Monaco)
+    layer_name: Layer name to load (e.g. buildings)
+    """
     table_name = f"{area_name}_{layer_name}"
     script = f"""
     CREATE OR REPLACE TABLE "{table_name}"

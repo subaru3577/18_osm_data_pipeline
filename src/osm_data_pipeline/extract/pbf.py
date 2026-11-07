@@ -12,6 +12,8 @@ from osm_data_pipeline.extract.base import ExtractionError
 
 
 class PBFExtractor:
+    """Extract OSM data using Protocolbuffer Binary Format (PBF) URL."""
+
     def __init__(self, cache_dir: Path, working_dir: Path) -> None:
         self.cache_dir = cache_dir
         self.working_dir = working_dir
