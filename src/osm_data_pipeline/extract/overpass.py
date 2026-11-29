@@ -16,9 +16,8 @@ from osm_data_pipeline.extract.base import ExtractionError
 class OverpassExtractor:
     """Extract OSM data using Overpass URL."""
 
-    def __init__(self, overpass_url: str, cache_dir: Path, working_dir: Path):
+    def __init__(self, overpass_url: str, working_dir: Path):
         self.overpass_url = overpass_url
-        self.cache_dir = cache_dir
         self.working_dir = working_dir
 
     def extract(self, area: Area) -> gpd.GeoDataFrame:

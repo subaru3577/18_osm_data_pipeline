@@ -14,8 +14,7 @@ from osm_data_pipeline.extract.base import ExtractionError
 class PBFExtractor:
     """Extract OSM data using Protocolbuffer Binary Format (PBF) URL."""
 
-    def __init__(self, cache_dir: Path, working_dir: Path) -> None:
-        self.cache_dir = cache_dir
+    def __init__(self, working_dir: Path) -> None:
         self.working_dir = working_dir
 
     def extract(self, area: Area) -> gpd.GeoDataFrame:

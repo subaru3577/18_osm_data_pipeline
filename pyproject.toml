@@ -9,12 +9,12 @@ requires-python = ">=3.10"
 
 dependencies = [
     # --- extract: OSM 取得 ---
-    "quackosm>=0.11",        # .osm.pbf -> GeoParquet (DuckDB エンジン)
-    "httpx>=0.28.1",         # Overpass API クライアント
+    "quackosm>=0.11", # .osm.pbf -> GeoParquet (DuckDB エンジン)
+    "httpx>=0.28.1", # Overpass API クライアント
     # --- transform: 地理データ処理 ---
     "geopandas>=1.1.3",
     "shapely>=2.1.2",
-    "pyarrow>=17.0",         # GeoParquet の読み書き
+    "pyarrow>=17.0", # GeoParquet の読み書き
     # --- load: ウェアハウス ---
     "duckdb>=1.1",
     # --- CLI / 設定 ---
@@ -22,6 +22,7 @@ dependencies = [
     "pydantic>=2.9",
     "pydantic-settings>=2.5",
     "pyyaml>=6.0",
+    "rich>=15.0.0",
 ]
 
 [project.optional-dependencies]

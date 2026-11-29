@@ -3,8 +3,10 @@
 import logging
 from pathlib import Path
 
-from osm_data_pipeline.config import Area, Layer
+from osm_data_pipeline.config import Area, Layer, Settings
 from osm_data_pipeline.extract.base import Extractor
+from osm_data_pipeline.extract.overpass import OverpassExtractor
+from osm_data_pipeline.extract.pbf import PBFExtractor
 from osm_data_pipeline.load.duckdb_loader import load_geoparquet
 from osm_data_pipeline.transform.clean import clean
 from osm_data_pipeline.transform.features import classify
@@ -44,3 +46,19 @@ def run(
         processed_tables.append(load_geoparquet(parquet_path, db_path, area.name, layer.name))
         logger.info("Completed processing for %s in %s...", layer.name, area.name)
     return processed_tables
+
+
+def get_extractor(area: Area, settings: Settings) -> Extractor:
+    """Generate Extractor object using either Area's PBF URL or bbox.
+
+    Arguments:
+    ------
+    area: Area object to generate Extractor. Checked if area has either PBF URL or BBOX.
+    settings: Settings object to define working directory.
+
+    """
+    working_dir = settings.data_dir / "raw"
+    if area.pbf_url is not None:
+        return PBFExtractor(working_dir)
+    else:
+        return OverpassExtractor(overpass_url=settings.overpass_url, working_dir=working_dir)
