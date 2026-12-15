@@ -49,7 +49,7 @@ def run(
         )
         processed_data.extend(processed_tables)
 
-    typer.echo(f"Data processed:{processed_data}")
+    typer.echo(f"Data processed: {processed_data}")
 
 
 if __name__ == "__main__":

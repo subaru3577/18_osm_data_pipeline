@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     overpass_url: str = "https://overpass-api.de/api/interpreter"
 
     model_config = SettingsConfigDict(
-        env_prefix="OSM_PIPELINE_", env_nested_delimiter="__", env_file=".env"
+        env_prefix="OSM_PIPELINE_", env_nested_delimiter="_", env_file=".env"
     )
 
 
